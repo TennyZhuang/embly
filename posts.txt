@@ -1,0 +1,29 @@
+1/2   embly.png
+
+Meet Embly, a new systems programming language.
+
+Across six benchmarks, it’s 3.17× as fast as Rust and Blood.
+
+Six standalone Linux binaries. All under 1 KB after stripping. Heapsort fits in 502 bytes.
+
+Migrating from Rust takes one command. 🧵
+
+2/2   assembly.png
+
+I got a little carried away with strip. It took the first three letters off the name, too.
+
+Assembly.
+
+rustc -O --emit=asm main.rs
+
+The optimizer is me.*
+* GPT 6.3 astra
+
+I hand-tuned the Rust version too. That 3.17× became 1.09×.
+
+
+Image descriptions
+
+1. A red cheetah streaks across a black chart titled “Embly. Blazing fast.” Six standalone Linux executables range from 502 to 991 bytes after stripping section headers. The hand-tuned versions are 9.99× as fast as optimized plain Rust for Mandelbrot, 6.42× for Collatz, 2.55× for matrix multiplication, 1.98× for heapsort, 1.91× for ten queens and 1.66× for the prime sieve. The geometric mean speedups over Rust and Blood both round to 3.17×. One Ryzen 7 PRO 8700GE core, 48 rounds.
+
+2. Three red letters, “Ass”, complete the white “embly” to spell “Assembly.” The line “The optimizer is me” has an asterisk crediting GPT 6.3 astra. The migration command asks Rust to emit assembly. Five real instructions select the larger child in heapsort and check whether to stop. After similar tuning in Rust the geometric mean speedup falls to 1.09×. Rust edges ahead on the sieve, 4.854 versus 4.889 microseconds.

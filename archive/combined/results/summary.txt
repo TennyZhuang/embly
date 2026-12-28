@@ -1,0 +1,15 @@
+Median microseconds per call, 48 balanced rounds per workload.
+Speed ratios = median baseline time / median assembly time.
+workload     assembly      Rust     Blood     tuned     vs Rust  vs Blood  vs tuned   wins out of 48 (R/B/T)
+sieve          5.235     8.717     8.760     5.217      1.665x    1.673x    0.996x    48 48 16
+heapsort      38.242    80.758    80.877    41.585      2.112x    2.115x    1.087x    48 48 48
+queens        39.794    75.577    75.820    43.330      1.899x    1.905x    1.089x    48 48 35
+collatz      113.759   716.743   684.226   139.160      6.301x    6.015x    1.223x    48 48 48
+matrix         4.190    10.662    10.009     4.462      2.545x    2.389x    1.065x    48 48 47
+mandel       274.799  2749.555  2749.912   296.452     10.006x   10.007x    1.079x    48 48 48
+Geometric means across six workloads rust 3.1988x bl 3.1460x tuned 1.0880x
+CLI file sizes and .text sizes in bytes
+asm 4064 3263 []
+rust 17672 8634 ['libc.so.6']
+bl 95856 67632 ['libc.so.6', 'ld-linux-x86-64.so.2']
+tuned 17672 9738 ['libc.so.6']

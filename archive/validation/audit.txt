@@ -1,0 +1,12 @@
+ELF SHA256 e4fc41fcbc58a05c8013191f2661d2ad4d321648915cf6403d752089017b3ecc
+Timer, eight calls per batch, 4096-byte stride, loop and sum check present.
+kernel   offset   distinct  load B  RIP B  data loads  ns/page  GB/s
+hex       5a000      4096    4160     64          65   16.812  243.6
+digits    59e40      4096    4128     80         129   14.903  274.8
+lines     59ac0      4096    4096     16         128   14.917  274.6
+space     5a140      4096    4096     16          64   25.612  159.9
+sum       59c00      4096    4096      0          64   13.912  294.4
+ascii     59f40      4096    4128      0         129   14.404  284.4
+nul       59d00      4096    4096      0         128   14.293  286.6
+Independent expected totals verified on both seeds, all 2112 CSV rows.
+GB/s counts logical page bytes. RIP B counts additional constant-operand widths.

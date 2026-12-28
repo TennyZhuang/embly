@@ -1,0 +1,11 @@
+# Changing the working set, keeping the call at 4 KiB
+
+The committed classes.S and scans.S from the original Project A bundle are used byte for byte. Their digests in results/meta.txt match the original SHA256SUMS. The Rust executable calls the seven System V routines directly. Rust 1.100.1, Linux x86-64, CPU 11 on Ryzen 7 PRO 8700GE, AVX-512VBMI and VNNI. Reported caches are 32 KiB L1 data, 1 MiB L2, and 16 MiB shared L3.
+
+From this directory, run `OUT=rerun bash run.sh`. Pick an unused OUT each time. If the code and assembly files travel separately, set ASM_DIR to the directory containing classes.S and scans.S. This command assumes logical CPU 11 exists. To recheck the archived table, run `python3 summarize.py results/samples.csv`.
+
+Each routine gets the same deterministic byte distribution as the original full-scan test, with its own 64 MiB input generated using seed 0xdecade. There is only one reused data allocation, always 64-byte aligned. A separate reference check on every page precedes timing. Start at the first page, scan pages in order, and wrap at the chosen working-set boundary until 16,384 calls (64 MiB of logical input). Do one untimed walk and then one measured walk. Validate both checksums outside the timer. Rotate working-set order for 18 rounds per routine, three appearances in each position. The routines themselves run in a fixed order. The raw CSV includes all 756 observations, none removed. Dividing elapsed nanoseconds by 16,384 gives an amortized time per page.
+
+The seven medians at 32 KiB span 14.43–25.90 ns per page. At 256 KiB they span 26.07–28.63 ns. They converge further in relative terms at 4 MiB (31.16–33.54 ns), then rise substantially at 64 MiB (89.30–98.62 ns). This pattern is consistent with the increasing cost of moving the same amount of input becoming a larger fraction of total time. The whitespace counter is visibly more expensive on small working sets.
+
+This measures sequential throughput, with prefetch and overlap possible. It does not measure isolated access latency. No counters establish a specific cache hit rate or bottleneck. Initial probes in some routines reread part of the first cache line. Host contention and clocks can vary. Every call still has a fixed input length of 4096 bytes. No test here varies that length, exercises early rejection, or compares with another language.

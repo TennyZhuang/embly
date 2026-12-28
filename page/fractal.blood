@@ -1,0 +1,28 @@
+namespace page
+
+priv fn escape(cx: f64, cy: f64) -> u64 {
+    loop (x: f64 = 0.0, y: f64 = 0.0, n: u64 = 0) {
+        if n >= 100 { break n }
+        let xx = x * x
+        let yy = y * y
+        if xx + yy > 4.0 { break n }
+        let xy = x * y
+        continue((xx - yy) + cx, (xy + xy) + cy, n + 1)
+    }
+}
+
+@export("bl_mandel")
+pub fn mandel(seed: u64) -> u64 {
+    let x0 = (seed & 255).to_f64() / 1024.0 - 2.125
+    let y0 = ((seed >> 8) & 255).to_f64() / 2048.0 - 1.1875
+    loop (row: u64 = 0, total: u64 = 0) {
+        if row >= 192 { break total }
+        let cy = y0 + row.to_f64() * 0.01171875
+        let row_total = loop (col: u64 = 0, count: u64 = 0) {
+            if col >= 256 { break count }
+            let cx = x0 + col.to_f64() * 0.01171875
+            continue(col + 1, count.wrapping_add(escape(cx, cy)))
+        }
+        continue(row + 1, total.wrapping_add(row_total))
+    }
+}

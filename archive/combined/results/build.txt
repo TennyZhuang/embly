@@ -1,0 +1,31 @@
+Linux 7.0.0-43-generic x86_64 GNU/Linux
+AMD Ryzen 7 PRO 8700GE w/ Radeon 780M Graphics
+Logical CPU 10
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+blood 0.0.25 (store vintage #e480e909)
+Ubuntu clang version 21.1.8 (6ubuntu1)
+GNU assembler (GNU Binutils for Ubuntu) 2.46
+GNU ld (GNU Binutils for Ubuntu) 2.46
+ok: built page -> ../tmp/bl.a
+tmp/asm 4064
+   text	   data	    bss	    dec	    hex	filename
+   3583	      0	      0	   3583	    dff	tmp/asm
+tmp/rust 17672
+   text	   data	    bss	    dec	    hex	filename
+  14008	    528	      0	  14536	   38c8	tmp/rust
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+tmp/bl 95856
+   text	   data	    bss	    dec	    hex	filename
+  89498	    744	   3112	  93354	  16caa	tmp/bl
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+tmp/tuned 17672
+   text	   data	    bss	    dec	    hex	filename
+  15424	    432	      0	  15856	   3df0	tmp/tuned
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

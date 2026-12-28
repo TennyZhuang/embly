@@ -1,0 +1,7 @@
+out/asm.elf 274 passed
+out/rust-3.elf 274 passed
+out/blood-3.elf 274 passed
+out/rust-z.elf 274 passed
+out/blood-z.elf 274 passed
+out/rust-bare.elf 274 passed
+out/rust-simd-bare.elf 274 passed

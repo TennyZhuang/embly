@@ -1,0 +1,31 @@
+namespace page
+
+@export("bl_matrix")
+@overflow(wrap)
+pub fn matrix(seed: u64) -> u64 {
+    let a: [u32; 4096] = [0; 4096]
+    let b: [u32; 4096] = [0; 4096]
+    let c: [u32; 4096] = [0; 4096]
+    let s = (seed & 4294967295).to_u32()
+    for i in 0..4096 {
+        s = 1664525 * s + 1013904223
+        a[i] = s >> 24
+    }
+    for i in 0..4096 {
+        s = 1664525 * s + 1013904223
+        b[i] = s >> 24
+    }
+    for i in 0..64 {
+        for k in 0..64 {
+            let v = a[i*64+k]
+            for j in 0..64 {
+                c[i*64+j] += v*b[k*64+j]
+            }
+        }
+    }
+    let h: u64 = 0
+    for i in 0..4096 {
+        h += c[i].to_u64() * (i+1)
+    }
+    h
+}

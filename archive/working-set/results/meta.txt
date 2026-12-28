@@ -1,0 +1,22 @@
+Mon Dec 28 04:04:44 UTC 2026
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+GNU assembler (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or later.
+This program has absolutely no warranty.
+This assembler was configured for a target of `x86_64-linux-gnu'.
+pid 1059273's current affinity list: 11
+32K
+32K
+1024K
+16384K
+3f74c7dd1587337c6d2707185aeec8d6b1c65ffb05aecd2e561440a6bfa92988  ../pages/classes.S
+eb25089611197a8ba6b019c593905098f5dbcdcb5f0a33a0e92407d7e76a0f9f  ../pages/scans.S
+bc2f14bfab4ae18436e1c78fa444daf339c571dce6a0fe18787775a5cce4b345  stream.rs

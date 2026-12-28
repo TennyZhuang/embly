@@ -1,0 +1,25 @@
+Median microseconds per call, 48 balanced rounds per workload.
+Speed ratios = median baseline time / median assembly time.
+workload     assembly      Rust     Blood     tuned     vs Rust  vs Blood  vs tuned   wins out of 48 (R/B/T)
+sieve          4.889     8.118     8.134     4.854      1.660x    1.664x    0.993x    48 48 16
+heapsort      35.841    70.867    75.816    39.052      1.977x    2.115x    1.090x    48 48 48
+queens        36.670    69.911    70.457    39.844      1.906x    1.921x    1.087x    47 47 41
+collatz      104.995   674.021   661.823   128.516      6.420x    6.303x    1.224x    48 48 48
+matrix         3.935    10.018     9.324     4.187      2.546x    2.370x    1.064x    48 48 46
+mandel       256.472  2563.162  2570.014   278.147      9.994x   10.021x    1.085x    48 48 46
+Geometric means across six workloads rust 3.1739x bl 3.1686x tuned 1.0882x
+Standalone ELF file sizes in bytes, section headers removed
+workload     assembly      Rust     Blood     tuned
+sieve            582     12288     86072      4096
+heapsort         502     12288     90168     12288
+queens           991       604      4104      1180
+collatz          800       412      4104      1028
+matrix           960      4096      8208      4096
+mandel           968       860      4104      1132
+Same binaries with ordinary strip --strip-all instead
+sieve            792     13576     87664      5232
+heapsort         712     13576     91760     13576
+queens          1200      1008      5336      1584
+collatz         1088       816      5192      1504
+matrix          1248      5304      9512      5304
+mandel          1256      1336      5408      1608

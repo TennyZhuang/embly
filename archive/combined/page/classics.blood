@@ -1,0 +1,34 @@
+namespace page
+
+priv fn place(cols: u64, left: u64, right: u64, avail: u64, rows: u64) -> u64 {
+    if rows == 1 { return if avail != 0 { 1 } else { 0 } }
+    loop (free: u64 = avail, total: u64 = 0) {
+        if free == 0 { break total }
+        let b = free & (0u64.wrapping_sub(free))
+        let c = cols | b
+        let l = (left | b) << 1
+        let r = (right | b) >> 1
+        let next = 1023 & ((c | l | r) ^ 1023)
+        let n = place(c, l, r, next, rows - 1)
+        continue(free & (free - 1), total.wrapping_add(n))
+    }
+}
+
+@export("bl_queens")
+pub fn queens(seed: u64) -> u64 {
+    place(0,0,0,1023 ^ (1 << (seed % 10)),10)
+}
+
+@export("bl_collatz")
+pub fn collatz(seed: u64) -> u64 {
+    let first = (seed % 1000).to_u32() + 1
+    loop (start: u32 = first, steps: u64 = 0) {
+        if start >= first + 10000 { break steps }
+        let next = loop (x: u32 = start, n: u64 = steps) {
+            if x <= 1 { break n }
+            let y = if (x & 1) != 0 { x.wrapping_mul(3).wrapping_add(1) } else { x >> 1 }
+            continue(y, n.wrapping_add(1))
+        }
+        continue(start + 1, next)
+    }
+}

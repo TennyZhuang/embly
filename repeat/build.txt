@@ -1,0 +1,63 @@
+Linux 7.0.0-43-generic x86_64 GNU/Linux
+AMD Ryzen 7 PRO 8700GE w/ Radeon 780M Graphics
+Logical CPU 10
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+blood 0.0.25 (store vintage #e480e909)
+Ubuntu clang version 21.1.8 (6ubuntu1)
+GNU assembler (GNU Binutils for Ubuntu) 2.46
+GNU ld (GNU Binutils for Ubuntu) 2.46
+ok: built page -> ../tmp/bl.a
+tmp/asm/sieve 582
+tmp/asm/sieve.strip 792
+tmp/asm/heapsort 502
+tmp/asm/heapsort.strip 712
+tmp/asm/queens 991
+tmp/asm/queens.strip 1200
+tmp/asm/collatz 800
+tmp/asm/collatz.strip 1088
+tmp/asm/matrix 960
+tmp/asm/matrix.strip 1248
+tmp/asm/mandel 968
+tmp/asm/mandel.strip 1256
+tmp/rust/sieve 12288
+tmp/rust/sieve.strip 13576
+tmp/rust/heapsort 12288
+tmp/rust/heapsort.strip 13576
+tmp/rust/queens 604
+tmp/rust/queens.strip 1008
+tmp/rust/collatz 412
+tmp/rust/collatz.strip 816
+tmp/rust/matrix 4096
+tmp/rust/matrix.strip 5304
+tmp/rust/mandel 860
+tmp/rust/mandel.strip 1336
+tmp/bl/sieve 86072
+tmp/bl/sieve.strip 87664
+tmp/bl/heapsort 90168
+tmp/bl/heapsort.strip 91760
+tmp/bl/queens 4104
+tmp/bl/queens.strip 5336
+tmp/bl/collatz 4104
+tmp/bl/collatz.strip 5192
+tmp/bl/matrix 8208
+tmp/bl/matrix.strip 9512
+tmp/bl/mandel 4104
+tmp/bl/mandel.strip 5408
+tmp/tuned/sieve 4096
+tmp/tuned/sieve.strip 5232
+tmp/tuned/heapsort 12288
+tmp/tuned/heapsort.strip 13576
+tmp/tuned/queens 1180
+tmp/tuned/queens.strip 1584
+tmp/tuned/collatz 1028
+tmp/tuned/collatz.strip 1504
+tmp/tuned/matrix 4096
+tmp/tuned/matrix.strip 5304
+tmp/tuned/mandel 1132
+tmp/tuned/mandel.strip 1608

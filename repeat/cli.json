@@ -1,0 +1,254 @@
+{
+  "binaries": {
+    "asm": {
+      "sieve": {
+        "file_bytes": 582,
+        "text_bytes": 406,
+        "sha256": "a8a1482ac129130adac948647551feb46e58e0baf68c648db7cda765ce2be74a",
+        "needed": [],
+        "standard": 792
+      },
+      "heapsort": {
+        "file_bytes": 502,
+        "text_bytes": 326,
+        "sha256": "a3f81a1fcb6cfc9fdc988bc7b52aac80f7a40134f43b14c42485bf845ac4116a",
+        "needed": [],
+        "standard": 712
+      },
+      "queens": {
+        "file_bytes": 991,
+        "text_bytes": 815,
+        "sha256": "7c99b6211f1f535db22a1c6ec92c19a8384324105278814e567f29e2d95ea080",
+        "needed": [],
+        "standard": 1200
+      },
+      "collatz": {
+        "file_bytes": 800,
+        "text_bytes": 578,
+        "sha256": "1738433ecdec48f12977652c9770f6d85b81e00e1a7fcfde01d7f548ef2decb9",
+        "needed": [],
+        "standard": 1088
+      },
+      "matrix": {
+        "file_bytes": 960,
+        "text_bytes": 757,
+        "sha256": "0cc4a2c392febfaad05d00512319f65a798ef25547d533c964c2a9e9f75bc99a",
+        "needed": [],
+        "standard": 1248
+      },
+      "mandel": {
+        "file_bytes": 968,
+        "text_bytes": 669,
+        "sha256": "369862f1403ffa7237dc852061c70c92bf40a7ce47c470d89b0558dc4dbb4fe8",
+        "needed": [],
+        "standard": 1256
+      }
+    },
+    "rust": {
+      "sieve": {
+        "file_bytes": 12288,
+        "text_bytes": 4250,
+        "sha256": "8200fd84d2fc33dc4b96faecc4f4054b108b5c307d9943195210186158116b7f",
+        "needed": [
+          "libc.so.6"
+        ],
+        "standard": 13576
+      },
+      "heapsort": {
+        "file_bytes": 12288,
+        "text_bytes": 4906,
+        "sha256": "36700a80b8d121907d13b3ed5d723b49ef775d34c235eca51f551124b56d1b9f",
+        "needed": [
+          "libc.so.6"
+        ],
+        "standard": 13576
+      },
+      "queens": {
+        "file_bytes": 604,
+        "text_bytes": 310,
+        "sha256": "acb4792c366f4dc3f6f28f932d2e874884c6661f4757609439dbc0eca6116936",
+        "needed": [],
+        "standard": 1008
+      },
+      "collatz": {
+        "file_bytes": 412,
+        "text_bytes": 185,
+        "sha256": "cac04fc39dffa7f040606aafef6998f9b1f4961a221d51d47aca44c3a4bea89f",
+        "needed": [],
+        "standard": 816
+      },
+      "matrix": {
+        "file_bytes": 4096,
+        "text_bytes": 2108,
+        "sha256": "a4f4d13ab0d0d13b30832373a51a83ed528a7c20b33bf6bb50e207c9fc590efe",
+        "needed": [
+          "libc.so.6"
+        ],
+        "standard": 5304
+      },
+      "mandel": {
+        "file_bytes": 860,
+        "text_bytes": 583,
+        "sha256": "ba8c0f0fc0189f5c4e6262ebdfb89cfbee359bec261847d3d36a3a4881911ffe",
+        "needed": [],
+        "standard": 1336
+      }
+    },
+    "bl": {
+      "sieve": {
+        "file_bytes": 86072,
+        "text_bytes": 62000,
+        "sha256": "cd0352d831bc0fe222f953559a7bc47d2ba161669cc5bc5737c5a5771160c480",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "standard": 87664
+      },
+      "heapsort": {
+        "file_bytes": 90168,
+        "text_bytes": 63280,
+        "sha256": "74926a6602a970a1f67020be3ee6cb8ef0a76033699f565880d1fae864a445d1",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "standard": 91760
+      },
+      "queens": {
+        "file_bytes": 4104,
+        "text_bytes": 538,
+        "sha256": "5112c9e33c19e0e2189f072080eca9bef87930eaeb5768cc9e4c84ca1b382c17",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "standard": 5336
+      },
+      "collatz": {
+        "file_bytes": 4104,
+        "text_bytes": 282,
+        "sha256": "be545ec262a1235c13de1f73e65b7ccf5566531fc70c7a4130e72b3a0fd2b130",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "standard": 5192
+      },
+      "matrix": {
+        "file_bytes": 8208,
+        "text_bytes": 2474,
+        "sha256": "7d97f5fd13f6c558367bcd5af99e0b5b0ccd9453a1854066c0359b879998c43d",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "standard": 9512
+      },
+      "mandel": {
+        "file_bytes": 4104,
+        "text_bytes": 794,
+        "sha256": "d4d32758a6db2bddef36d48d5642de50e728de3fdb08da7e8efdc6e038146f89",
+        "needed": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "standard": 5408
+      }
+    },
+    "tuned": {
+      "sieve": {
+        "file_bytes": 4096,
+        "text_bytes": 898,
+        "sha256": "eae7096d21be9870520b5b729c1862aa4aab2b107ef7db1963476c8bcf28ae17",
+        "needed": [
+          "libc.so.6"
+        ],
+        "standard": 5232
+      },
+      "heapsort": {
+        "file_bytes": 12288,
+        "text_bytes": 4778,
+        "sha256": "bd0b2784ddd44b44f167384d9adfb5f3db8cb0a9c4fda6a7de13209670f03d44",
+        "needed": [
+          "libc.so.6"
+        ],
+        "standard": 13576
+      },
+      "queens": {
+        "file_bytes": 1180,
+        "text_bytes": 911,
+        "sha256": "952323811d57657406c16eb1b03b58cea1fcd17141807f2999b78b5f7531c921",
+        "needed": [],
+        "standard": 1584
+      },
+      "collatz": {
+        "file_bytes": 1028,
+        "text_bytes": 702,
+        "sha256": "e74040c213982308dcfe8d09fc3a63d6b698e3bbeddbd5f5e29f03735e550cfb",
+        "needed": [],
+        "standard": 1504
+      },
+      "matrix": {
+        "file_bytes": 4096,
+        "text_bytes": 2048,
+        "sha256": "fd9606727cbf1ce4da36330e4f4b4bf578c2d52a87a2a8c5ad4e07d96a93da1e",
+        "needed": [
+          "libc.so.6"
+        ],
+        "standard": 5304
+      },
+      "mandel": {
+        "file_bytes": 1132,
+        "text_bytes": 772,
+        "sha256": "7b55a41c3020d061707b238ce88d8aa467298d254ee3b85b6d8a05c584919615",
+        "needed": [],
+        "standard": 1608
+      }
+    }
+  },
+  "oracle": {
+    "0": [
+      3512,
+      6009460642000644,
+      660,
+      849666,
+      8878331978324,
+      1338176
+    ],
+    "18446744073709551615": [
+      6542,
+      6043569092225537,
+      632,
+      873544,
+      8686699547676,
+      1341145
+    ],
+    "15111065706836454662": [
+      6116,
+      6016042545682379,
+      659,
+      873722,
+      8718977501805,
+      1339798
+    ],
+    "10140184033053478363": [
+      3854,
+      6083338246518109,
+      631,
+      864953,
+      8847605982540,
+      1341984
+    ]
+  },
+  "agreement": 36,
+  "bad_lengths": [
+    0,
+    1,
+    7,
+    9,
+    31,
+    8192
+  ],
+  "split_read": true
+}

@@ -1,0 +1,11 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+blood 0.0.25 (store vintage #e480e909)
+Ubuntu clang version 21.1.8 (6ubuntu1)
+GNU assembler (GNU Binutils for Ubuntu) 2.46
+ok: built page -> ../tmp/bl.a

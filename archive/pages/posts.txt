@@ -1,0 +1,24 @@
+1/2   project-a.png
+
+I built a new systems language. Codename Project A.
+
+On my microbenchmarks it’s up to 190× as fast as Rust and 122× as fast as Blood.
+
+But my favorite feature is the one-command migration from Rust. 🧵
+
+2/2   assembly.png
+
+The A stands for Assembly.
+
+Here’s the entire migration tool.
+
+rustc -O --emit=asm main.rs
+
+The optimizer is me.
+
+
+Optional image descriptions
+
+1. A red cheetah streaks across a black chart. Six selected 4 KiB hot-cache tests compare hand-tuned SIMD with optimized plain Rust and Blood. Validating hex takes 16.8 ns in Project A, 3,201.6 ns in Rust and 2,055.9 ns in Blood. The other tests count newlines and whitespace, validate digits, sum bytes and search for an absent NUL.
+
+2. Project A is x86-64 assembly. The Rust migration command emits assembly. After a small sample of hand-tuned instructions, the chart adds Rust with explicit SIMD. It takes 26.41 ns to validate the same hex page against 16.81 ns for assembly. That shrinks the 190× headline to 1.57×.

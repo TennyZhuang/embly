@@ -1,0 +1,66 @@
+namespace page
+
+// Count primes <= 32768 + (seed mod 32768).
+// Cell i flags the odd integer 2*i+1. Skip 1 and include 2 instead.
+@export("bl_sieve")
+pub fn sieve(seed: u64) -> u64 {
+    let n: u64 = 32768 + (seed & 32767)
+    let end = (n + 1) >> 1
+    let a: [u8; 32768] = [0; 32768]
+    let p: u64 = 3
+    while p * p <= n {
+        if a[p >> 1] == 0 {
+            let j = (p * p) >> 1
+            while j < end {
+                a[j] = 1
+                j += p
+            }
+        }
+        p += 2
+    }
+    let count: u64 = 0
+    for i in 0..end {
+        count += a[i].to_u64()
+    }
+    end - count
+}
+
+// Floyd heap construction and repeated extraction of the unsigned maximum.
+// Each result contributes to a position-sensitive 64-bit checksum.
+@export("bl_heapsort")
+pub fn heapsort(seed: u64) -> u64 {
+    let a: [u32; 2048] = [0; 2048]
+    let state = seed
+    for i in 0..2048 {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407)
+        a[i] = (state >> 32).to_u32()
+    }
+    let start: u64 = 1024
+    let end: u64 = 2048
+    while end > 1 {
+        let v = if start > 0 {
+            start -= 1
+            a[start]
+        } else {
+            end -= 1
+            let last = a[end]
+            a[end] = a[0]
+            last
+        }
+        let i = start
+        while 2 * i + 1 < end {
+            let j = 2 * i + 1
+            if j + 1 < end && a[j] < a[j+1] { j += 1 }
+            if v >= a[j] { break }
+            let child = a[j]
+            a[i] = child
+            i = j
+        }
+        a[i] = v
+    }
+    let sum: u64 = 0
+    for i in 0..2048 {
+        sum += (i + 1) * a[i].to_u64()
+    }
+    sum
+}

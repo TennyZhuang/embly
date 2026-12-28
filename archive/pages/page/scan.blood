@@ -1,0 +1,112 @@
+namespace page
+
+priv fn lines(data: [u8]) -> u64 {
+    if data.len() != 4096 { return 0 }
+    loop (i: u64 = 0, n: u64 = 0) {
+        if i >= 4096 { break n }
+        let v: u64 = if data[i] == 10 { 1 } else { 0 }
+        continue(i + 1, n.wrapping_add(v))
+    }
+}
+
+priv fn sum(data: [u8]) -> u64 {
+    if data.len() != 4096 { return 0 }
+    loop (i: u64 = 0, n: u64 = 0) {
+        if i >= 4096 { break n }
+        continue(i + 1, n.wrapping_add(data[i].to_u64()))
+    }
+}
+
+priv fn digits(data: [u8]) -> u64 {
+    if data.len() != 4096 { return 0 }
+    for b in data {
+        if b < 48 || b > 57 { return 0 }
+    }
+    1
+}
+
+priv fn ascii(data: [u8]) -> u64 {
+    if data.len() != 4096 { return 0 }
+    loop (i: u64 = 0, acc: u8 = 0) {
+        if i >= 4096 { break if acc < 128 { 1 } else { 0 } }
+        continue(i + 1, acc | data[i])
+    }
+}
+
+priv fn nul(data: [u8]) -> u64 {
+    std.bytes.find_byte(data, 0, data.len(), 0)
+}
+
+priv fn hex(data: [u8]) -> u64 {
+    for b in data {
+        let lower = b | 32
+        if !(b >= 48 && b <= 57) && !(lower >= 97 && lower <= 102) { return 0 }
+    }
+    1
+}
+
+priv fn space(data: [u8]) -> u64 {
+    if data.len() != 4096 { return 0 }
+    loop (i: u64 = 0, n: u64 = 0) {
+        if i >= 4096 { break n }
+        let b = data[i]
+        let v: u64 = if b == 32 || (b >= 9 && b <= 13) { 1 } else { 0 }
+        continue(i + 1, n.wrapping_add(v))
+    }
+}
+
+@export("bl_lines")
+pub fn batch_lines(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(lines(data[i..i+4096])))
+    }
+}
+
+@export("bl_sum")
+pub fn batch_sum(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(sum(data[i..i+4096])))
+    }
+}
+
+@export("bl_digits")
+pub fn batch_digits(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(digits(data[i..i+4096])))
+    }
+}
+
+@export("bl_ascii")
+pub fn batch_ascii(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(ascii(data[i..i+4096])))
+    }
+}
+
+@export("bl_nul")
+pub fn batch_nul(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(nul(data[i..i+4096])))
+    }
+}
+
+@export("bl_hex")
+pub fn batch_hex(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(hex(data[i..i+4096])))
+    }
+}
+
+@export("bl_space")
+pub fn batch_space(data: [u8]) -> u64 {
+    loop (i: u64 = 0, s: u64 = 0) {
+        if i >= data.len() { break s }
+        continue(i + 4096, s.wrapping_add(space(data[i..i+4096])))
+    }
+}

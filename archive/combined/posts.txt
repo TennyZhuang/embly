@@ -1,0 +1,33 @@
+1/2   project-a.png
+
+Introducing Project A, a new systems language.
+
+Across six benchmarks, it’s 3.20× as fast as Rust and 3.15× as fast as Blood.
+
+All six fit in one 4,064-byte Linux binary.
+
+My favorite feature? One-command migration from Rust. 🧵
+
+2/2   assembly.png
+
+The A stands for Assembly.
+
+The migration tool already ships with Rust.
+
+rustc -O --emit=asm main.rs
+
+The optimizer is me.
+
+I tried hand-tuning the Rust version too. That 3.20× became 1.09×.
+
+
+Optional size joke
+
+That leaves 32 bytes for a package manager.
+
+
+Image descriptions
+
+1. A red cheetah streaks across a black chart titled “Blazing fast.” Project A fits all six benchmarks in a 4,064-byte stripped Linux executable. Its speedups over optimized plain Rust are 10.01× for Mandelbrot, 6.30× for Collatz, 2.54× for matrix multiplication, 2.11× for heapsort, 1.90× for ten queens and 1.67× for a prime sieve. Geometric means are 3.20× over Rust and 3.15× over Blood. The hand-tuned implementation and both baselines ran for 48 rounds on one Ryzen 7 PRO 8700GE core.
+
+2. Project A is x86-64 assembly. The Rust migration command emits assembly. Five real instructions from the heapsort implementation show the hand optimization. Giving Rust similar tuning shrinks the geometric mean speedup to 1.09×. Tuned Rust even edges ahead on the prime sieve, 5.217 versus 5.235 microseconds, a virtual tie.

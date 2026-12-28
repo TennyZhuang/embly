@@ -1,0 +1,23 @@
+# Compilers, generated files and local reruns
+tmp/
+target/
+__pycache__/
+*.pyc
+*.o
+*.a
+*.zip
+main.s
+measure-*/
+new-run/
+archive/scaling/new/
+archive/working-set/rerun/
+archive/hex-cli/out/
+# Rendering workspace
+node_modules/
+.venv/
+art/font/
+art/*.svg
+art/*.png
+!art/hero.png
+archive/pages/art/data.json
+.DS_Store

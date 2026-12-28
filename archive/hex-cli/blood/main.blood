@@ -1,0 +1,22 @@
+namespace validator
+
+priv fn hex(data: [u8]) -> u64 {
+    for b in data {
+        let lower = b | 32
+        if !(b >= 48 && b <= 57) && !(lower >= 97 && lower <= 102) { return 0 }
+    }
+    1
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let buf = std.bytes.Bytes.with_capacity(4097)
+        while buf.len() < 4097 {
+            let remaining = 4097 - buf.len()
+            if std.sys.Stdio.read_in_max(mut buf, remaining)? == 0 { break }
+        }
+        if buf.len() != 4096 { 2 } else if hex(buf.view_of()) == 1 { 0 } else { 1 }
+    } catch {
+        std.sys.IoError { .. } => 2,
+    }
+}
