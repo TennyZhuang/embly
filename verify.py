@@ -46,6 +46,10 @@ def verify_captures():
             for name in ('answers.csv', 'cli.json'):
                 require((folder / 'results' / name).read_bytes() == (folder / second / name).read_bytes(),
                         f'Builds disagree on {folder / name}')
+    replay(ROOT, 'summarize.py', 'validation/checkout', 'validation/checkout/summary.txt')
+    for name in ('answers.csv', 'cli.json'):
+        require((ROOT / 'results' / name).read_bytes() == (ROOT / 'validation/checkout' / name).read_bytes(),
+                f'Clean checkout disagrees on {name}')
     for capture in ('first', 'repeat'):
         replay(archive / 'scaling', 'report.py', capture + '/times.csv', capture + '/summary.txt')
     replay(archive / 'working-set', 'summarize.py', 'results/samples.csv', 'results/summary.txt')
@@ -54,12 +58,12 @@ def verify_captures():
     from summarize import load
     data = load(ROOT / 'results')
     require(data == json.loads((ROOT / 'art/data.json').read_text()), 'Chart data mismatch')
-    print('Reproduced nine tables. Answer ledgers, executable identities and chart data agree.')
+    print('Reproduced ten tables. Answer ledgers, executable identities and chart data agree.')
 
 
 def package(filename, inputs):
     # Exclude experiments, generated files, and repository-only tools.
-    names = [name for name in inputs if not name.startswith('archive/') and
+    names = [name for name in inputs if not name.startswith(('archive/', 'validation/')) and
              name not in {'.gitignore', 'verify.py', 'README.md'}]
     with zipfile.ZipFile(filename, 'x', zipfile.ZIP_DEFLATED, compresslevel=9) as out:
         lines = []

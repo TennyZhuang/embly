@@ -1,6 +1,6 @@
 # Embly
 
-[Launch copy and alt text](posts.txt) · [Benchmark methods](BENCHMARKS.md) · [First run](results/summary.txt) · [Repeat](repeat/summary.txt) · [Earlier experiments](archive/README.md)
+[Launch copy and alt text](posts.txt) · [Benchmark methods](BENCHMARKS.md) · [First run](results/summary.txt) · [Repeat](repeat/summary.txt) · [Clean checkout](validation/README.md) · [Earlier experiments](archive/README.md)
 
 [![Embly launch graphic. Six Linux executables from 502 to 991 bytes, 3.17× geometric mean speedup over optimized plain Rust and Blood.](embly.png)](embly.png)
 
@@ -34,7 +34,7 @@ Run this from the repository root with Python 3.10 or later. No compiler or netw
 python3 verify.py
 ```
 
-This checks recorded file hashes, replays the calculations for both rounds of measurements and the archived experiments, and checks the chart data. To make a zip of the current edition without the earlier drafts, use `python3 verify.py --zip embly.zip`.
+This checks recorded file hashes, replays the calculations for all three measurements and the archived experiments, and checks the chart data. To make a zip of the current edition without the earlier drafts, use `python3 verify.py --zip embly.zip`.
 
 ## Build the six programs
 
@@ -45,7 +45,7 @@ bash link.sh tiny
 head -c 8 /dev/zero | tmp/asm/heapsort | od -An -tu8
 ```
 
-For seed zero the sorted keys have a weighted sum of `6009460642000644`. All six programs use an eight-byte little-endian seed and return an eight-byte result. The full suite needs BMI1/2, AVX2 and AVX-512 F/BW/VL/VNNI. See [toolchain and benchmark instructions](BENCHMARKS.md#reproduce) for a fresh run and [graphics](BENCHMARKS.md#graphics) to redraw both charts. The first run and its repeat are saved separately. The graphic uses the first.
+For seed zero the sorted keys have a weighted sum of `6009460642000644`. All six programs use an eight-byte little-endian seed and return an eight-byte result. The full suite needs BMI1/2, AVX2 and AVX-512 F/BW/VL/VNNI. See [toolchain and benchmark instructions](BENCHMARKS.md#reproduce) for a fresh run and [graphics](BENCHMARKS.md#graphics) to redraw both charts. The graphic uses the first run. A [further test from a clean GitHub checkout](validation/README.md) measured 3.05× against both plain baselines and 1.09× against tuned Rust, with identical executables and answers.
 
 ## Files for the posts
 
